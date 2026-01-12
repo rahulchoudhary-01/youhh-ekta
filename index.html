@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivu ❤️ Ekta</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ffd1dc,#fff0f5,#ffe4ec);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* TEXT */
+#text{
+  font-size:2.1em;
+  color:#b1125b;
+  max-width:90%;
+  opacity:0;
+  transition:opacity 1.5s ease;
+  text-shadow:0 0 20px rgba(255,105,180,.4);
+}
+
+/* START BUTTON */
+#startBtn{
+  padding:18px 40px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#ff4d88,#ff85a2);
+  color:white;
+  font-size:1.2em;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,0,100,.5);
+}
+#startBtn:hover{transform:scale(1.1);}
+
+/* HEART RAIN */
+.heart{
+  position:absolute;
+  width:16px;
+  height:16px;
+  background:#ff4d88;
+  transform:rotate(45deg);
+  animation:fall 6s linear infinite;
+}
+.heart:before,.heart:after{
+  content:'';
+  position:absolute;
+  width:16px;
+  height:16px;
+  background:#ff4d88;
+  border-radius:50%;
+}
+.heart:before{top:-8px;}
+.heart:after{left:-8px;}
+
+@keyframes fall{
+  0%{top:-10%;opacity:1;}
+  100%{top:110%;opacity:0;}
+}
+
+/* PUZZLE */
+#puzzle{display:none;}
+.pBtn{
+  padding:15px 25px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  font-size:1.5em;
+  cursor:pointer;
+  background:#ff85a2;
+  color:white;
+}
+
+/* FINAL */
+#final{
+  display:none;
+  font-size:2.5em;
+  color:#a8004f;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #ffc1d6;}
+  to{text-shadow:0 0 40px #ff4d88;}
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">💗 Start My Heart 💗</button>
+<div id="text"></div>
+
+<div id="puzzle">
+  <h2>🧩 Ekta… Shivu का दिल कौन-सा है? 💗</h2>
+  <button class="pBtn">💔</button>
+  <button class="pBtn">💔</button>
+  <button class="pBtn">❤️</button>
+</div>
+
+<div id="final">
+  💖 Ekta… tum meri zindagi ho 💖  
+  <br>— Shivu ❤️
+</div>
+
+<audio id="music" loop>
+  <source src="Tum Ho Toh Saiyaara 320 Kbps.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const lines=[
+  "Ekta… tum meri jaan ho 🩷",
+  "Main tumhare bina kuch bhi nahi 🤍",
+  "Jab se tum meri zindagi me aayi ho… sab kuch khoobsurat ho gaya ✨",
+  "Tumhari muskurahat meri sabse badi taqat hai ☺️",
+  "Tum bahut pyari ho… aur bahut khaas bhi 🥹",
+  "Har dhadkan sirf tumhara naam leti hai 💓",
+  "Shivu ka dil sirf Ekta ke liye dhadakta hai 💞"
+];
+
+const text=document.getElementById("text");
+const startBtn=document.getElementById("startBtn");
+const music=document.getElementById("music");
+const puzzle=document.getElementById("puzzle");
+const final=document.getElementById("final");
+
+function showLine(i=0){
+  if(i>=lines.length){
+    setTimeout(()=>{text.style.display="none";puzzle.style.display="block";},3000);
+    return;
+  }
+  text.style.opacity=0;
+  setTimeout(()=>{
+    text.textContent=lines[i];
+    text.style.opacity=1;
+    setTimeout(()=>showLine(i+1),5000);
+  },1000);
+}
+
+function heartRain(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(heartRain,220);
+
+startBtn.onclick=()=>{
+  startBtn.style.display="none";
+  music.play();
+  showLine();
+};
+
+document.querySelectorAll(".pBtn")[2].onclick=()=>{
+  puzzle.style.display="none";
+  final.style.display="block";
+};
+</script>
+
+</body>
+</html>
